@@ -1,4 +1,32 @@
-<div class="text-center bg-gray-100 p-6">
-  <h1 class="text-3xl font-bold text-blue-500">Welcome to Job Tracker</h1>
-  <p class="text-gray-700">Track your jobs efficiently!</p>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <h1 class="text-3xl font-bold text-gray-900 mb-6">Job Applications Dashboard</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% @job_applications.each do |job| %>
+      <div class="bg-white shadow rounded-lg p-5 border border-gray-200">
+        <div class="flex justify-between items-start">
+          <div>
+            <h2 class="text-xl font-semibold text-gray-800"><%= job.title %></h2>
+            <p class="text-sm text-gray-500"><%= job.company_name %> — <%= job.location %></p>
+          </div>
+          <span class="text-xs font-medium px-2 py-1 rounded-full">
+            <%= job.stage %>
+          </span>
+        </div>
+
+        <div class="mt-4 text-sm text-gray-700">
+          <p><strong>Applied on:</strong> <%= job.date_applied.strftime("%b %d, %Y") if job.date_applied %></p>
+          <% if job.linkedin_reach_out %>
+            <p class="text-green-600 font-medium mt-1">💬 Reached out via LinkedIn</p>
+          <% end %>
+        </div>
+
+        <% if job.notes.present? %>
+          <div class="mt-3 text-sm text-gray-600">
+            <p><strong>Notes:</strong> <%= truncate(job.notes, length: 100) %></p>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
 </div>
