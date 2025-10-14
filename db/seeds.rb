@@ -11,7 +11,7 @@ stages = %i[applied hr_screen onsite_interview ghosted rejected]
     title: Faker::Job.title,
     location: Faker::Address.city,
     date_applied: Faker::Date.between(from: 30.days.ago, to: Date.today),
-    linkedin_reach_out: [true, false].sample,
+    linkedin_reach_out: [ true, false ].sample,
     stage: stages.sample,
     notes: Faker::Lorem.paragraph,
   )
