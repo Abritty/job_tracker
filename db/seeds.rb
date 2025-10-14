@@ -1,9 +1,20 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Clear existing data
+JobApplication.destroy_all
+
+# Sample statuses
+stages = %i[applied hr_screen onsite_interview ghosted rejected]
+
+# Create sample job applications
+10.times do
+  JobApplication.create!(
+    company_name: Faker::Company.name,
+    title: Faker::Job.title,
+    location: Faker::Address.city,
+    date_applied: Faker::Date.between(from: 30.days.ago, to: Date.today),
+    linkedin_reach_out: [true, false].sample,
+    stage: stages.sample,
+    notes: Faker::Lorem.paragraph,
+  )
+end
+
+puts "🌱 Seeded #{JobApplication.count} job applications!"
